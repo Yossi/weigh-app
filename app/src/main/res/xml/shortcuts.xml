@@ -1,0 +1,5 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+  <shortcut android:shortcutId="scan" android:shortcutShortLabel="@string/scan" android:icon="@android:drawable/ic_menu_camera">
+    <intent android:action="android.intent.action.VIEW" android:targetPackage="app.weigh" android:targetClass="app.weigh.ScanActivity"/>
+  </shortcut>
+</shortcuts>
