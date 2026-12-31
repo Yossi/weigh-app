@@ -54,6 +54,7 @@ public class Reader {
       outer:for(int i=0;i<d.size();i++)for(int j=i+1;j<d.size();j++){B a=d.get(i),b=d.get(j);
         int sa=Math.max(a.w(),a.h()),sb=Math.max(b.w(),b.h());
         if(Math.min(sa,sb)>0.4*Math.max(sa,sb)&&-gx(a,b)>0.4*Math.min(a.w(),b.w())&&gy(a,b)<=0.25*Math.max(Math.max(a.w(),a.h()),Math.max(b.w(),b.h()))){
+          //noinspection SuspiciousListRemoveInLoop (we leave both loops right away)
           a.merge(b);d.remove(j);again=true;break outer;}}}
     for(int i=0;i<d.size();i++)for(int j=0;j<d.size();j++){B a=d.get(i),b=d.get(j);
       if(i!=j&&a.h()>1.8*a.w()&&b.h()>1.8*b.w()&&Math.min(a.h(),b.h())>0.6*Math.max(a.h(),b.h())
@@ -63,8 +64,8 @@ public class Reader {
     for(B b:d)if(b.h()>0.75*H){digits.add(b);top=Math.min(top,b.y0);}
     int[] ys=digits.stream().mapToInt(b->b.y1).sorted().toArray(); if(ys.length>0)bot=ys[(ys.length-1)/2];
     if(digits.size()<2||digits.size()>4|| bot-top>1.3*H)return null;
-    for(B b:digits)if(b.y1>bot+0.08*H){List<int[]> keep=b.p;int y=bot;b.p=new ArrayList<>();b.x0=b.y0=1<<30;b.x1=b.y1=0;for(int[] q:keep)if(q[1]<=y)b.add(q[0],q[1]);}
-    digits.sort((a,b)->a.x0-b.x0);
+    for(B b:digits)if(b.y1>bot+0.08*H){List<int[]> keep=b.p;b.p=new ArrayList<>();b.x0=b.y0=1<<30;b.x1=b.y1=0;for(int[] q:keep)if(q[1]<=bot)b.add(q[0],q[1]);}
+    digits.sort(Comparator.comparingInt(b->b.x0));
     B last=digits.get(digits.size()-1),prev=digits.get(digits.size()-2);
     B first=digits.get(0);
     for(B b:d){int cy=(b.y0+b.y1)/2;
