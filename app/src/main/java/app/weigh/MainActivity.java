@@ -29,8 +29,9 @@ public class MainActivity extends Activity {
     remind=text("",13,MUTED);remind.setPadding(0,dp(8),0,dp(8));remind.setOnClickListener(v->pickReminder());
     head.addView(remind);head.addView(server,new LinearLayout.LayoutParams(0,-2,1));root.addView(head,-1,-2);root.addView(big);root.addView(change);root.addView(pick);root.addView(chart,-1,dp(220));
     root.addView(lv,new LinearLayout.LayoutParams(-1,0,1));root.addView(bar);
-    if(!night){View dv=getWindow().getDecorView();dv.setSystemUiVisibility(dv.getSystemUiVisibility()|View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);}
-    FrameLayout outer=new FrameLayout(this);outer.setFitsSystemWindows(true);outer.addView(root);setContentView(outer);}
+    FrameLayout outer=new FrameLayout(this);outer.setFitsSystemWindows(true);outer.addView(root);setContentView(outer);
+    int lightNav=WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+    if(!night)getWindow().getInsetsController().setSystemBarsAppearance(lightNav,lightNav);}
   TextView remind;
   void showReminder(){int at=Reminder.minutes(this);
     Calendar c=Calendar.getInstance();c.set(Calendar.HOUR_OF_DAY,at/60);c.set(Calendar.MINUTE,at%60);
